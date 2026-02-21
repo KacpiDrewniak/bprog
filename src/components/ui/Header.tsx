@@ -2,8 +2,19 @@ import { Column } from '@components/ui/Column';
 import { IconButton } from '@components/ui/IconButton';
 import { Row } from '@components/ui/Row';
 import { Image } from 'expo-image';
+import { StyleSheet } from 'react-native';
 
-export const Header = ({ isDark = false }) => {
+const styles = StyleSheet.create({
+  logo: {
+    width: 200,
+    height: 32,
+  },
+  panorama: {
+    height: 120,
+  },
+});
+
+export const Header = ({ isDark = false }: { isDark?: boolean }) => {
   return (
     <Column>
       <Row
@@ -13,7 +24,7 @@ export const Header = ({ isDark = false }) => {
         <IconButton iconColor="white" icon="ArrowLeft" onPress={() => {}} />
         <Image
           contentFit="contain"
-          style={{ width: 200, height: 32 }}
+          style={styles.logo}
           source={
             isDark
               ? require('../../assets/images/big-logo-dark.png')
@@ -27,7 +38,7 @@ export const Header = ({ isDark = false }) => {
         />
       </Row>
       <Image
-        style={{ height: 120 }}
+        style={styles.panorama}
         source={require('../../assets/images/panorama.png')}
       />
     </Column>

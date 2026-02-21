@@ -9,7 +9,6 @@ type Props = {
   icon: IconName;
   iconColor?: string;
   style?: StyleProp<ViewStyle>;
-  activeColor?: string;
 };
 
 export const IconButton = ({ onPress, icon, iconColor, style }: Props) => {
