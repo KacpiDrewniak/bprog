@@ -4,8 +4,22 @@ import { Column } from '@components/ui/Column';
 import { Header } from '@components/ui/Header';
 import { ImageBackground } from 'expo-image';
 import { useMemo } from 'react';
-import { StyleSheet, ViewStyle } from 'react-native';
+import {
+  Alert,
+  BackHandler,
+  Platform,
+  StyleSheet,
+  ViewStyle,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+function exitApp() {
+  if (Platform.OS === 'android') {
+    BackHandler.exitApp();
+  } else {
+    Alert.alert('Ta funkcjonalność nie jest gotowa na IOS');
+  }
+}
 
 const styles = StyleSheet.create({
   imageBackground: {
@@ -33,7 +47,7 @@ export default function WelcomeAgain() {
     <ImageBackground
       style={imageBackgroundStyle}
       source={require('../../assets/images/background.png')}>
-      <Header />
+      <Header onPress={exitApp} />
       <Column
         gap="3xl"
         paddingHorizontal="xl"

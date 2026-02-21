@@ -1,7 +1,17 @@
 import { Button } from '@components/ui/Button';
 import { Column } from '@components/ui/Column';
+import { router } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Text, TextInput } from 'react-native-paper';
+import { z } from 'zod';
+
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8, 'Hasło musi mieć minimum 8 znaków'),
+});
+
+const emailSchema = loginSchema.shape.email;
 
 const styles = StyleSheet.create({
   title: {
@@ -20,7 +30,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#126AE9',
     borderRadius: 100,
   },
+  primaryButtonDisabled: {
+    opacity: 0.75,
+  },
   primaryButtonLabel: {
+    color: 'white',
     marginVertical: 14,
   },
   secondaryButtonLabel: {
@@ -30,6 +44,46 @@ const styles = StyleSheet.create({
 });
 
 export function LoginForm() {
+  const [hide, setHide] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('dawid@bprog.pl');
+  const [password, setPassword] = useState('Test12345');
+
+  const emailResult = emailSchema.safeParse(email);
+  const emailValid = emailResult.success;
+  const parseResult = loginSchema.safeParse({ email, password });
+  const canSubmit = parseResult.success;
+
+  const handleLogin = () => {
+    setLoading(true);
+    setTimeout(() => {
+      router.navigate('/applicationRequired');
+      setLoading(false);
+    }, 1000);
+  };
+
+  const togglePasswordVisibility = useCallback(() => {
+    setHide(h => !h);
+  }, []);
+
+  const emailRight = useMemo(
+    () =>
+      emailValid ? (
+        <TextInput.Icon icon="check" color="#08891D" />
+      ) : undefined,
+    [emailValid],
+  );
+
+  const passwordRight = useMemo(
+    () => (
+      <TextInput.Icon
+        onPress={togglePasswordVisibility}
+        icon={hide ? 'eye' : 'eye-off'}
+      />
+    ),
+    [hide, togglePasswordVisibility],
+  );
+
   return (
     <>
       <Text variant="displayLarge" style={styles.title}>
@@ -37,13 +91,22 @@ export function LoginForm() {
       </Text>
       <Column gap="xxl">
         <TextInput
-          right={<TextInput.Icon icon="check" color="#08891D" />}
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoComplete="email"
+          right={emailRight}
           activeUnderlineColor="#686C76"
           style={styles.input}
           label="Adres e-mail lub numer telefonu"
+          error={email.length > 0 && !emailValid}
         />
         <TextInput
-          right={<TextInput.Icon icon="eye" />}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry={!hide}
+          right={passwordRight}
           activeUnderlineColor="#686C76"
           style={styles.input}
           label="Hasło"
@@ -51,12 +114,18 @@ export function LoginForm() {
       </Column>
       <Column paddingVertical="lg" gap="xl">
         <Button
-          style={styles.primaryButton}
+          onPress={handleLogin}
+          loading={loading}
+          style={[
+            styles.primaryButton,
+            (!canSubmit || loading) && styles.primaryButtonDisabled,
+          ]}
           labelStyle={styles.primaryButtonLabel}
-          mode="contained">
+          mode="contained"
+          disabled={!canSubmit || loading}>
           Zaloguj sie
         </Button>
-        <Button labelStyle={styles.secondaryButtonLabel}>
+        <Button onPress={() => {}} labelStyle={styles.secondaryButtonLabel}>
           Zapomniałeś hasła ?
         </Button>
       </Column>

@@ -14,14 +14,16 @@ const styles = StyleSheet.create({
   },
 });
 
-export const Header = ({ isDark = false }: { isDark?: boolean }) => {
+type Props = { isDark?: boolean; onPress?: () => void };
+
+export const Header = ({ isDark = false, onPress }: Props) => {
   return (
     <Column>
       <Row
         paddingVertical="xl"
         justifyContent="space-between"
         alignItems="center">
-        <IconButton iconColor="white" icon="ArrowLeft" onPress={() => {}} />
+        <IconButton iconColor="white" icon="ArrowLeft" onPress={onPress} />
         <Image
           contentFit="contain"
           style={styles.logo}
@@ -34,7 +36,7 @@ export const Header = ({ isDark = false }: { isDark?: boolean }) => {
         <IconButton
           iconColor="transparent"
           icon="ArrowLeft"
-          onPress={() => {}}
+          onPress={onPress}
         />
       </Row>
       <Image

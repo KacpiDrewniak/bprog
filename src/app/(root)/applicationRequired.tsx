@@ -7,7 +7,7 @@ import { ApplicationRequiredIntro } from '@components/ApplicationRequiredIntro';
 import { Column } from '@components/ui/Column';
 import { Header } from '@components/ui/Header';
 import { useMemo } from 'react';
-import { StyleSheet, View, ViewStyle } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const styles = StyleSheet.create({
@@ -22,10 +22,17 @@ const styles = StyleSheet.create({
 
 export default function ApplicationRequired() {
   const insets = useSafeAreaInsets();
-  const screenStyle: ViewStyle = useMemo(
+  const screenStyle: (
+    | { flex: number; justifyContent: string }
+    | { paddingTop: number }
+  )[] = useMemo(
     () => [styles.screen, { paddingTop: insets.top }],
     [insets.top],
   );
+
+  const showInProgress = () => {
+    Alert.alert('Ta funkcjonalność nie jest jeszcze zaimplementowana');
+  };
 
   return (
     <View style={screenStyle}>
@@ -34,6 +41,7 @@ export default function ApplicationRequired() {
         <ApplicationRequiredIntro />
         <Column gap="xl">
           <ApplicationOptionCard
+            onPress={showInProgress}
             left={
               <ApplicationOptionCardLeftImage
                 source={require('../../assets/images/mObywatel.png')}
@@ -44,6 +52,7 @@ export default function ApplicationRequired() {
             description="Szybkie składanie wniosku za pomocą aplikacji mObywatel"
           />
           <ApplicationOptionCard
+            onPress={showInProgress}
             left={<ApplicationOptionCardIconCircle icon="Pencil" />}
             title="Standardowe wypełnienie wniosku"
             description="Złóż wniosek wypełniając formularz ręcznie"
