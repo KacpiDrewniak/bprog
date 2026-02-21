@@ -59,12 +59,25 @@ export default function ApplicationRequired() {
               borderRadius: 12,
               alignItems: 'center',
             }}>
-            <Row flex={1} style={{ gap: 12 }}>
+            <Row flex={1} style={{ gap: 12 }} alignItems="center">
               <Image
                 source={require('../../assets/images/mObywatel.png')}
                 style={{ width: 56, height: 56, borderRadius: 16 }}
               />
-              <Column flex={1} style={{ gap: 6, minWidth: 0 }}>
+              <Column
+                flex={1}
+                style={{ gap: 6, minWidth: 0, alignItems: 'flex-start' }}>
+                <Text
+                  style={{
+                    fontWeight: '500',
+                    color: '#0464D0',
+                    backgroundColor: '#D6EBFF',
+                    paddingVertical: 2,
+                    paddingHorizontal: 8,
+                    borderRadius: 12,
+                  }}>
+                  Najszybciej
+                </Text>
                 <Text
                   style={{
                     fontSize: 16,
@@ -79,11 +92,11 @@ export default function ApplicationRequired() {
                     textAlign: 'left',
                     color: '#686C76',
                   }}>
-                  Szybkie składanie wniosku za pomocą aplikacji mObywatel
+                  Szybkie składanie wniosku za pomocą aplikacji mObywatel
                 </Text>
               </Column>
             </Row>
-            <Icon name="ArrowRight" size={20} color="#686C76" />
+            <Icon name="ChevronRight" size={20} color="#686C76" />
           </TouchableOpacity>
           <TouchableOpacity
             style={{
@@ -94,7 +107,7 @@ export default function ApplicationRequired() {
               borderRadius: 12,
               alignItems: 'center',
             }}>
-            <Row flex={1} style={{ gap: 12 }}>
+            <Row alignItems="center" flex={1} style={{ gap: 12 }}>
               <View
                 style={{
                   width: 40,
@@ -112,6 +125,7 @@ export default function ApplicationRequired() {
                     fontSize: 16,
                     textAlign: 'left',
                     color: '#172029',
+                    fontWeight: '500',
                   }}>
                   Standardowe wypełnienie wniosku
                 </Text>
@@ -125,7 +139,7 @@ export default function ApplicationRequired() {
                 </Text>
               </Column>
             </Row>
-            <Icon name="ArrowRight" size={20} color="#686C76" />
+            <Icon name="ChevronRight" size={20} color="#686C76" />
           </TouchableOpacity>
         </Column>
       </Column>

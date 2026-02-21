@@ -36,12 +36,43 @@ export default function WelcomeAgain() {
           Witamy ponownie
         </Text>
         <Column gap="xxl">
-          <TextInput label="Adres e-mail lub numer telefonu" />
-          <TextInput label="Hasło" />
+          <TextInput
+            right={<TextInput.Icon icon="check" />}
+            activeUnderlineColor="#686C76"
+            style={{
+              backgroundColor: '#F2F3F4',
+              borderRadius: 8,
+              borderTopLeftRadius: 8,
+              borderTopRightRadius: 8,
+              paddingBottom: 3,
+            }}
+            // value="dawid@bprog.pl"
+            label="Adres e-mail lub numer telefonu"
+          />
+          <TextInput
+            right={<TextInput.Icon icon="eye" />}
+            activeUnderlineColor="#686C76"
+            style={{
+              backgroundColor: '#F2F3F4',
+              borderRadius: 8,
+              borderTopLeftRadius: 8,
+              borderTopRightRadius: 8,
+              paddingBottom: 4,
+            }}
+            // value="dawid@bprog.pl"
+            label="Hasło"
+          />
         </Column>
         <Column paddingVertical="lg" gap="xl">
-          <Button mode="contained"> Zaloguj sie</Button>
-          <Button> Zapomniałeś hasła ?</Button>
+          <Button
+            style={{ backgroundColor: '#126AE9', borderRadius: 100 }}
+            labelStyle={{ marginVertical: 14 }}
+            mode="contained">
+            Zaloguj sie
+          </Button>
+          <Button labelStyle={{ color: '#126AE9', marginVertical: 14 }}>
+            Zapomniałeś hasła ?
+          </Button>
         </Column>
         <Column flex={1} justifyContent="center" alignItems="center">
           <TouchableOpacity
