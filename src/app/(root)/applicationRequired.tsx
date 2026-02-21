@@ -1,6 +1,7 @@
 import { Column } from '@components/ui/Column';
 import { Header } from '@components/ui/Header';
 import { Icon } from '@components/ui/Icon';
+import { Row } from '@components/ui/Row';
 import { Image } from 'expo-image';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from 'react-native-paper';
@@ -12,10 +13,9 @@ export default function ApplicationRequired() {
   return (
     <View style={{ flex: 1, justifyContent: 'center', paddingTop: r.top }}>
       <Header isDark />
-      <Column flex={1} style={{ gap: 40 }}>
+      <Column flex={1} paddingHorizontal="xxl" style={{ gap: 40 }}>
         <Column
           gap="xl"
-          paddingHorizontal="xxl"
           paddingVertical="4xl"
           style={{
             backgroundColor: 'white',
@@ -50,40 +50,83 @@ export default function ApplicationRequired() {
           </Text>
         </Column>
         <Column gap="xl">
-          <TouchableOpacity style={{ flexDirection: 'row' }}>
-            <Image
-              source={require('../../assets/images/mObywatel.png')}
-              style={{ width: 56, height: 56, borderRadius: 16 }}
-            />
-            <Column style={{ gap: 6 }}>
-              <Text
-                style={{
-                  fontSize: 14,
-                  textAlign: 'center',
-                  color: '#686C76',
-                }}>
-                Szybkie składanie wniosku za pomocą aplikacji mObywatel
-              </Text>
-            </Column>
+          <TouchableOpacity
+            style={{
+              padding: 16,
+              flexDirection: 'row',
+              borderColor: '#EFF0F4',
+              borderWidth: 1,
+              borderRadius: 12,
+              alignItems: 'center',
+            }}>
+            <Row flex={1} style={{ gap: 12 }}>
+              <Image
+                source={require('../../assets/images/mObywatel.png')}
+                style={{ width: 56, height: 56, borderRadius: 16 }}
+              />
+              <Column flex={1} style={{ gap: 6, minWidth: 0 }}>
+                <Text
+                  style={{
+                    fontSize: 16,
+                    textAlign: 'left',
+                    color: '#172029',
+                  }}>
+                  Użyj danych z mObywatel
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 14,
+                    textAlign: 'left',
+                    color: '#686C76',
+                  }}>
+                  Szybkie składanie wniosku za pomocą aplikacji mObywatel
+                </Text>
+              </Column>
+            </Row>
             <Icon name="ArrowRight" size={20} color="#686C76" />
           </TouchableOpacity>
-          {/*<TouchableOpacity style={{ flexDirection: 'row', gap: 12 }}>*/}
-          {/*  <Image*/}
-          {/*    source={require('../../assets/images/mObywatel.png')}*/}
-          {/*    style={{ width: 56, height: 56, borderRadius: 16 }}*/}
-          {/*  />*/}
-          {/*  <Column style={{ gap: 6 }}>*/}
-          {/*    <Text*/}
-          {/*      style={{*/}
-          {/*        fontSize: 14,*/}
-          {/*        textAlign: 'center',*/}
-          {/*        color: '#686C76',*/}
-          {/*      }}>*/}
-          {/*      Szybkie składanie wniosku za pomocą aplikacji mObywatel*/}
-          {/*    </Text>*/}
-          {/*  </Column>*/}
-          {/*  <Icon name="ArrowRight" size={20} color="#686C76" />*/}
-          {/*</TouchableOpacity>*/}
+          <TouchableOpacity
+            style={{
+              padding: 16,
+              flexDirection: 'row',
+              borderColor: '#EFF0F4',
+              borderWidth: 1,
+              borderRadius: 12,
+              alignItems: 'center',
+            }}>
+            <Row flex={1} style={{ gap: 12 }}>
+              <View
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 100,
+                  backgroundColor: '#DBE9FC',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
+                <Icon name="Pencil" size={20} color="#126AE9" />
+              </View>
+              <Column flex={1} style={{ gap: 6, minWidth: 0 }}>
+                <Text
+                  style={{
+                    fontSize: 16,
+                    textAlign: 'left',
+                    color: '#172029',
+                  }}>
+                  Standardowe wypełnienie wniosku
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 14,
+                    textAlign: 'left',
+                    color: '#686C76',
+                  }}>
+                  Złóż wniosek wypełniając formularz ręcznie
+                </Text>
+              </Column>
+            </Row>
+            <Icon name="ArrowRight" size={20} color="#686C76" />
+          </TouchableOpacity>
         </Column>
       </Column>
     </View>
