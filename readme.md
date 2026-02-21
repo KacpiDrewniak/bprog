@@ -29,3 +29,6 @@ Zaimplementowane na ekranie logowania
 - Widok logowania przez wniosek
 
  <img width="1170" height="2532" alt="Simulator Screenshot - iPhone 13 - 2026-02-22 at 00 32 22" src="https://github.com/user-attachments/assets/f71c869b-65f1-4d84-bacc-eb8d676e9a52" />
+
+Podsumowanie: 
+W zadaniu skupiony byłem na maksymalnym odwzrotowaniu widoków z figmy -> pokryłem również najlepsze mi znane praktyki kodu jak zod, hooki usecallback, podział na architekture
