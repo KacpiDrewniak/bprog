@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   badge: {
+    marginBottom: 2,
     fontWeight: '500',
     color: '#0464D0',
     backgroundColor: '#D6EBFF',
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   description: {
-    fontSize: 14,
+    fontSize: 12,
     textAlign: 'left',
     color: '#686C76',
   },

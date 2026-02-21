@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
 export function ApplicationRequiredIntro() {
   return (
     <Column gap="xl" paddingVertical="4xl" style={styles.container}>
-      <Text style={styles.subtitle}>Witaj Dawid</Text>
+      <Text style={styles.subtitle}>Witaj, Dawid</Text>
       <Text style={styles.title}>
         Złóż wniosek o dołączenie do programu Jarosławska Karta Miejska
       </Text>
