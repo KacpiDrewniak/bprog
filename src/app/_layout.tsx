@@ -12,6 +12,7 @@ import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { PaperProvider } from 'react-native-paper';
 import { useStyles } from 'react-native-unistyles';
@@ -30,22 +31,26 @@ export default function RootLayout() {
     return null;
   }
 
+  console.log({ loaded, error });
+
   return (
-    <PersistQueryClientProvider
-      client={queryClient}
-      persistOptions={{ persister: clientPersister }}>
-      <KeyboardProvider>
-        <PaperProvider theme={theme}>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: {
-                backgroundColor: theme.colors.background,
-              },
-            }}
-          />
-        </PaperProvider>
-      </KeyboardProvider>
-    </PersistQueryClientProvider>
+    <GestureHandlerRootView>
+      <PersistQueryClientProvider
+        client={queryClient}
+        persistOptions={{ persister: clientPersister }}>
+        <KeyboardProvider>
+          <PaperProvider theme={theme}>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: {
+                  backgroundColor: theme.colors.background,
+                },
+              }}
+            />
+          </PaperProvider>
+        </KeyboardProvider>
+      </PersistQueryClientProvider>
+    </GestureHandlerRootView>
   );
 }
