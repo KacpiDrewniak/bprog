@@ -63,6 +63,8 @@ type Props = {
   title: string;
   description: string;
   onPress?: () => void;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
 };
 
 export function ApplicationOptionCard({
@@ -71,9 +73,16 @@ export function ApplicationOptionCard({
   title,
   description,
   onPress,
+  accessibilityLabel = title,
+  accessibilityHint = description,
 }: Props) {
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={1}>
+    <TouchableOpacity
+      style={styles.card}
+      onPress={onPress}
+      activeOpacity={1}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}>
       <Row flex={1} style={styles.rowContent} alignItems="center">
         {left}
         <Column flex={1} style={styles.contentColumn}>

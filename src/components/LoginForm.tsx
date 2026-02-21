@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 });
 
 export function LoginForm() {
-  const [hide, setHide] = useState(false);
+  const [hide, setHide] = useState(true);
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('dawid@bprog.pl');
   const [password, setPassword] = useState('Test12345');
@@ -54,13 +54,13 @@ export function LoginForm() {
   const parseResult = loginSchema.safeParse({ email, password });
   const canSubmit = parseResult.success;
 
-  const handleLogin = () => {
+  const handleLogin = useCallback(() => {
     setLoading(true);
     setTimeout(() => {
       router.navigate('/applicationRequired');
       setLoading(false);
     }, 1000);
-  };
+  }, []);
 
   const togglePasswordVisibility = useCallback(() => {
     setHide(h => !h);
@@ -101,6 +101,8 @@ export function LoginForm() {
           style={styles.input}
           label="Adres e-mail lub numer telefonu"
           error={email.length > 0 && !emailValid}
+          accessibilityLabel="Adres e-mail lub numer telefonu"
+          accessibilityHint="Wpisz adres e-mail lub numer telefonu"
         />
         <TextInput
           value={password}
@@ -110,6 +112,8 @@ export function LoginForm() {
           activeUnderlineColor="#686C76"
           style={styles.input}
           label="Hasło"
+          accessibilityLabel="Hasło"
+          accessibilityHint="Wpisz hasło, minimum 8 znaków"
         />
       </Column>
       <Column paddingVertical="lg" gap="xl">
@@ -122,11 +126,17 @@ export function LoginForm() {
           ]}
           labelStyle={styles.primaryButtonLabel}
           mode="contained"
-          disabled={!canSubmit || loading}>
+          disabled={!canSubmit || loading}
+          accessibilityLabel="Zaloguj się"
+          accessibilityHint="Zaloguj się do aplikacji po wypełnieniu e-mail i hasła">
           Zaloguj się
         </Button>
-        <Button onPress={() => {}} labelStyle={styles.secondaryButtonLabel}>
-          Zapomniałeś hasła ?
+        <Button
+          onPress={() => {}}
+          labelStyle={styles.secondaryButtonLabel}
+          accessibilityLabel="Zapomniałeś hasła?"
+          accessibilityHint="Odzyskaj dostęp do konta">
+          Zapomniałeś hasła?
         </Button>
       </Column>
     </>

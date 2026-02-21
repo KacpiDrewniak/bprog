@@ -6,7 +6,7 @@ import {
 import { ApplicationRequiredIntro } from '@components/ApplicationRequiredIntro';
 import { Column } from '@components/ui/Column';
 import { Header } from '@components/ui/Header';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import {
   Alert,
   StyleSheet,
@@ -33,9 +33,9 @@ export default function ApplicationRequired() {
     [insets.top],
   );
 
-  const showInProgress = () => {
+  const showInProgress = useCallback(() => {
     Alert.alert('Ta funkcjonalność nie jest jeszcze zaimplementowana');
-  };
+  }, []);
 
   return (
     <View style={screenStyle}>

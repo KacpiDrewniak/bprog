@@ -18,7 +18,7 @@ function exitApp() {
   if (Platform.OS === 'android') {
     BackHandler.exitApp();
   } else {
-    Alert.alert('Ta funkcjonalność nie jest gotowa na IOS');
+    Alert.alert('Ta funkcjonalność nie jest gotowa na iOS');
   }
 }
 
