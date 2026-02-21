@@ -3,7 +3,7 @@ import { IconButton } from '@components/ui/IconButton';
 import { Row } from '@components/ui/Row';
 import { Image } from 'expo-image';
 
-export const Header = () => {
+export const Header = ({ isDark = false }) => {
   return (
     <Column>
       <Row
@@ -14,7 +14,11 @@ export const Header = () => {
         <Image
           contentFit="contain"
           style={{ width: 200, height: 32 }}
-          source={require('../../assets/images/big-logo.png')}
+          source={
+            isDark
+              ? require('../../assets/images/big-logo-dark.png')
+              : require('../../assets/images/big-logo.png')
+          }
         />
         <IconButton
           iconColor="transparent"

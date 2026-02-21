@@ -4,4 +4,6 @@ export const sizes = {
   lg: 8,
   xl: 12,
   xxl: 16,
+  '3xl': 20,
+  '4xl': 32,
 };

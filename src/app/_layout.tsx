@@ -11,7 +11,7 @@ import {
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import React from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { PaperProvider } from 'react-native-paper';
@@ -27,11 +27,19 @@ export default function RootLayout() {
   });
   const { theme } = useStyles();
 
+  const hideSplash = useCallback(() => {
+    void SplashScreen.hideAsync();
+  }, []);
+
+  useEffect(() => {
+    if (loaded || error) {
+      hideSplash();
+    }
+  }, [loaded, error, hideSplash]);
+
   if (!loaded && !error) {
     return null;
   }
-
-  console.log({ loaded, error });
 
   return (
     <GestureHandlerRootView>
