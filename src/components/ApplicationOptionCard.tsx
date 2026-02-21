@@ -1,8 +1,7 @@
 import { Column } from '@components/ui/Column';
 import { Icon, IconName } from '@components/ui/Icon';
 import { Row } from '@components/ui/Row';
-import { Image } from 'expo-image';
-import { ImageSourcePropType } from 'expo-image';
+import { Image, type ImageProps } from 'expo-image';
 import { ReactNode } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from 'react-native-paper';
@@ -91,7 +90,7 @@ export function ApplicationOptionCard({
 export function ApplicationOptionCardLeftImage({
   source,
 }: {
-  source: ImageSourcePropType;
+  source: ImageProps['source'];
 }) {
   return <Image source={source} style={styles.leftImage} />;
 }

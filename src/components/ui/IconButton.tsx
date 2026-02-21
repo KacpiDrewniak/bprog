@@ -5,7 +5,7 @@ import { createStyleSheet, useStyles } from 'react-native-unistyles';
 import { Icon, IconName } from './Icon';
 
 type Props = {
-  onPress: () => void;
+  onPress?: () => void;
   icon: IconName;
   iconColor?: string;
   style?: StyleProp<ViewStyle>;
@@ -25,7 +25,7 @@ export const IconButton = ({ onPress, icon, iconColor, style }: Props) => {
 
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={() => onPress?.()}
       style={[styles.container, style]}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}>

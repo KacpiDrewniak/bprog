@@ -123,7 +123,7 @@ export function LoginForm() {
           labelStyle={styles.primaryButtonLabel}
           mode="contained"
           disabled={!canSubmit || loading}>
-          Zaloguj sie
+          Zaloguj się
         </Button>
         <Button onPress={() => {}} labelStyle={styles.secondaryButtonLabel}>
           Zapomniałeś hasła ?

@@ -8,8 +8,9 @@ import {
   Alert,
   BackHandler,
   Platform,
+  type StyleProp,
   StyleSheet,
-  ViewStyle,
+  type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -38,9 +39,12 @@ const styles = StyleSheet.create({
 
 export default function WelcomeAgain() {
   const insets = useSafeAreaInsets();
-  const imageBackgroundStyle: ViewStyle = useMemo(
-    () => [styles.imageBackground, { paddingTop: insets.top }],
-    [insets.top],
+  const imageBackgroundStyle: StyleProp<ViewStyle> = useMemo(
+    () => [
+      styles.imageBackground,
+      { paddingTop: insets.top, marginBottom: insets.bottom },
+    ],
+    [insets.bottom, insets.top],
   );
 
   return (
@@ -50,8 +54,8 @@ export default function WelcomeAgain() {
       <Header onPress={exitApp} />
       <Column
         gap="3xl"
+        paddingTop="xxl"
         paddingHorizontal="xl"
-        paddingVertical="xxl"
         flex={1}
         style={styles.contentColumn}>
         <LoginForm />

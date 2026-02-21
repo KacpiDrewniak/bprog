@@ -10,12 +10,21 @@ const styles = StyleSheet.create({
     height: 56,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 8,
+    borderColor: '#126AE933',
+  },
+  outer: {
+    borderRadius: 100,
+    borderWidth: 10,
+    borderColor: '#126AE933',
   },
 });
 
 export function FingerprintButton() {
   return (
-    <TouchableOpacity onPress={() => router.navigate('/applicationRequired')}>
+    <TouchableOpacity
+      style={styles.outer}
+      onPress={() => router.navigate('/applicationRequired')}>
       <View style={styles.circle}>
         <Icon name="Fingerprint" size={20} color="white" />
       </View>

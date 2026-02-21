@@ -7,7 +7,13 @@ import { ApplicationRequiredIntro } from '@components/ApplicationRequiredIntro';
 import { Column } from '@components/ui/Column';
 import { Header } from '@components/ui/Header';
 import { useMemo } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import {
+  Alert,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const styles = StyleSheet.create({
@@ -22,10 +28,7 @@ const styles = StyleSheet.create({
 
 export default function ApplicationRequired() {
   const insets = useSafeAreaInsets();
-  const screenStyle: (
-    | { flex: number; justifyContent: string }
-    | { paddingTop: number }
-  )[] = useMemo(
+  const screenStyle: StyleProp<ViewStyle> = useMemo(
     () => [styles.screen, { paddingTop: insets.top }],
     [insets.top],
   );
