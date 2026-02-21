@@ -37,7 +37,7 @@ export default function WelcomeAgain() {
         </Text>
         <Column gap="xxl">
           <TextInput
-            right={<TextInput.Icon icon="check" />}
+            right={<TextInput.Icon icon="check" color="#08891D" />}
             activeUnderlineColor="#686C76"
             style={{
               backgroundColor: '#F2F3F4',
@@ -57,7 +57,7 @@ export default function WelcomeAgain() {
               borderRadius: 8,
               borderTopLeftRadius: 8,
               borderTopRightRadius: 8,
-              paddingBottom: 4,
+              paddingBottom: 3,
             }}
             // value="dawid@bprog.pl"
             label="Hasło"

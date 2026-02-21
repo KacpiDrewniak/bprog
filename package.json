@@ -29,7 +29,7 @@
     "url": "https://github.com/bprog-software"
   },
   "dependencies": {
-    "@expo-google-fonts/montserrat": "^0.2.3",
+    "@expo-google-fonts/figtree": "^0.4.1",
     "@react-native-vector-icons/common": "^11.0.0",
     "@react-native-vector-icons/feather": "^4.29.2",
     "@react-navigation/bottom-tabs": "^7.3.10",
@@ -105,7 +105,7 @@
       "reactNativeDirectoryCheck": {
         "exclude": [
           "@react-navigation/bottom-tabs",
-          "@expo-google-fonts/montserrat",
+          "@expo-google-fonts/figtree",
           "@react-native-vector-icons/common",
           "@react-native-vector-icons/feather",
           "@tanstack/query-sync-storage-persister",

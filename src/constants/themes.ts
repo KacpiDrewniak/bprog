@@ -3,7 +3,14 @@ import { sizes } from './sizes';
 //Example theme based on Material Design 3
 //https://m2.material.io/design/color/the-color-system.html#color-usage-and-palettes
 
+const fontFamily = {
+  regular: 'Figtree_400Regular',
+  medium: 'Figtree_500Medium',
+  semiBold: 'Figtree_600SemiBold',
+} as const;
+
 export const lightTheme = {
+  fontFamily,
   colors: {
     primary: 'rgb(120, 69, 172)',
     onPrimary: 'rgb(255, 255, 255)',
@@ -50,6 +57,7 @@ export const lightTheme = {
 } as const;
 
 export const darkTheme = {
+  fontFamily,
   colors: {
     primary: 'rgb(220, 184, 255)',
     onPrimary: 'rgb(71, 12, 122)',

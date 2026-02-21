@@ -66,7 +66,7 @@ export default function ApplicationRequired() {
               />
               <Column
                 flex={1}
-                style={{ gap: 6, minWidth: 0, alignItems: 'flex-start' }}>
+                style={{ gap: 4, minWidth: 0, alignItems: 'flex-start' }}>
                 <Text
                   style={{
                     fontWeight: '500',
@@ -119,7 +119,7 @@ export default function ApplicationRequired() {
                 }}>
                 <Icon name="Pencil" size={20} color="#126AE9" />
               </View>
-              <Column flex={1} style={{ gap: 6, minWidth: 0 }}>
+              <Column flex={1} style={{ gap: 4, minWidth: 0 }}>
                 <Text
                   style={{
                     fontSize: 16,

@@ -40,9 +40,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-font',
       {
         fonts: [
-          'node_modules/@expo-google-fonts/montserrat/Montserrat_400Regular.ttf',
-          'node_modules/@expo-google-fonts/montserrat/Montserrat_500Medium.ttf',
-          'node_modules/@expo-google-fonts/montserrat/Montserrat_600SemiBold.ttf',
+          'node_modules/@expo-google-fonts/figtree/400Regular/Figtree_400Regular.ttf',
+          'node_modules/@expo-google-fonts/figtree/500Medium/Figtree_500Medium.ttf',
+          'node_modules/@expo-google-fonts/figtree/600SemiBold/Figtree_600SemiBold.ttf',
           './node_modules/@react-native-vector-icons/feather/fonts/Feather.ttf',
         ],
       },
