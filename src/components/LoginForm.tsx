@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 });
 
 export function LoginForm() {
-  const [hide, setHide] = useState(true);
+  const [hide, setHide] = useState(false);
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('dawid@bprog.pl');
   const [password, setPassword] = useState('Test12345');
@@ -68,9 +68,7 @@ export function LoginForm() {
 
   const emailRight = useMemo(
     () =>
-      emailValid ? (
-        <TextInput.Icon icon="check" color="#08891D" />
-      ) : undefined,
+      emailValid ? <TextInput.Icon icon="check" color="#08891D" /> : undefined,
     [emailValid],
   );
 
