@@ -47,7 +47,7 @@ export function LoginForm() {
   const [hide, setHide] = useState(false);
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('dawid@bprog.pl');
-  const [password, setPassword] = useState('Test12345');
+  const [password, setPassword] = useState('');
 
   const emailResult = emailSchema.safeParse(email);
   const emailValid = emailResult.success;
