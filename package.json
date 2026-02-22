@@ -14,6 +14,7 @@
     "format": "prettier --write \"src/**/*.{js,jsx,json,md,ts,tsx}\"",
     "check": "prettier --check \"src/**/*.{js,jsx,json,md,ts,tsx}\"",
     "prebuild:clean": "npx expo prebuild --clean",
+    "postinstall": "patch-package",
     "eas:develop": "eas build --platform all --profile development",
     "eas:preview": "eas build --platform all --profile preview",
     "eas:production": "eas build --platform all --profile production",
@@ -98,6 +99,7 @@
     "i18next-parser": "^9.0.2",
     "jest": "^29.2.1",
     "jest-expo": "~54.0.13",
+    "patch-package": "^8.0.0",
     "prettier": "3.4.1",
     "typescript": "~5.9.2"
   },

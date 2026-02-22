@@ -4,7 +4,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'bprog Starter',
   slug: 'bprog-react-native-starter',
-  owner: 'bprog-software',
   version: process.env.npm_package_version,
   orientation: 'portrait',
   icon: 'src/assets/images/icon.png',
@@ -71,5 +70,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ],
   experiments: {
     typedRoutes: true,
+  },
+  extra: {
+    ...(config?.extra && typeof config.extra === 'object' ? config.extra : {}),
+    eas: {
+      projectId: '848eb043-2e29-4499-bfea-d97f0eff15b2',
+    },
   },
 });

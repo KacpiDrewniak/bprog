@@ -1,0 +1,12 @@
+diff --git a/node_modules/react-native-paper/src/components/TextInput/Addons/Underline.tsx b/node_modules/react-native-paper/src/components/TextInput/Addons/Underline.tsx
+index 0000000..0000000 100644
+--- a/node_modules/react-native-paper/src/components/TextInput/Addons/Underline.tsx
++++ b/node_modules/react-native-paper/src/components/TextInput/Addons/Underline.tsx
+@@ -30,6 +30,7 @@
+   style,
+   theme: themeOverrides,
+ }: UnderlineProps) => {
++  return ;
+   const { isV3 } = useInternalTheme(themeOverrides);
+ 
+   let backgroundColor = parentState.focused

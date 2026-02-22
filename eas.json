@@ -1,6 +1,12 @@
 {
   "build": {
     "production": {},
+    "apk": {
+      "extends": "production",
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "preview": {
       "extends": "production",
       "distribution": "internal"
